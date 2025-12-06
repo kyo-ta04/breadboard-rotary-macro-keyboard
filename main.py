@@ -1,4 +1,20 @@
 # KB_3key_RotaryEncoder
+# WeAct Studio RP2350B CoreBoard + Pico2ROMEmuCB
+#
+# A- GP20
+# B- GP15
+# 
+# COM(5)  - 3V3
+# BLUE(4) - GP17
+# SW(3)   - GP16
+# GREEN(2)- GP21
+# RED(1)  - GP22
+# 
+# ROW - GP19
+# COL1 - GP24
+# COL2 - GP18
+# COL3 - GP23
+#
 
 import digitalio
 import board
@@ -23,18 +39,18 @@ macros = Macros()
 keyboard.modules = [layers, encoder_handler, hold_tap, macros]
 
 # extensions
-led = LED(led_pin=[board.GP14, board.GP13, board.GP12],brightness=100)
+led = LED(led_pin=[board.GP22, board.GP21, board.GP17],brightness=100)
 keyboard.extensions.append(led)
 
-keyboard.col_pins = (board.GP2, board.GP3, board.GP4, )
-keyboard.row_pins = (board.GP8, )
+keyboard.col_pins = (board.GP24, board.GP18, board.GP23, )
+keyboard.row_pins = (board.GP19, )
 
 # ダイオードの方向 = 列→行
 keyboard.diode_orientation = DiodeOrientation.COLUMNS
 # デバッグ無効 (Trueにするとターミナルにデバッグメッセージが出力される)
 keyboard.debug_enabled = True
 
-encoder_handler.pins = ((board.GP16, board.GP17, board.GP15, False,4,digitalio.Pull.DOWN),)
+encoder_handler.pins = ((board.GP20, board.GP15, board.GP16, False,4,digitalio.Pull.DOWN),)
 
 keyboard.keymap = [
 [ # デフォルトのレイヤ (レイヤ0)
